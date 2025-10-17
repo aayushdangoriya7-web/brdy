@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: rgb(124, 83, 21);
+            margin: 0;
+            box-sizing: border-box;
+            padding: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fbc2eb, #a6c1ee, #c2e9fb);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+            font-family: 'Montserrat', sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+            color: #fff;
+        }
+
+        @keyframes gradient {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            25% {
+                background-position: 50% 25%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            75% {
+                background-position: 50% 75%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+
+        .glass-container {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            border-radius: 25px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2),
+                inset 0 0 30px rgba(255, 255, 255, 0.3);
+            padding: 3rem;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 10;
+            margin-bottom: 2rem;
+        }
+
+        .glass-container:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(to right,
+                    rgba(255, 255, 255, 0) 0%,
+                    rgba(255, 255, 255, 0.4) 50%,
+                    rgba(255, 255, 255, 0) 100%);
+            transform: skewX(-25deg);
+            transition: all 0.7s ease;
+        }
+
+        .glass-container:hover:before {
+            animation: shine 1.5s;
+        }
+
+        @keyframes shine {
+            100% {
+                left: 125%;
+            }
+        }
+
+        .message {
+            font-family: 'Dancing Script', cursive, sans-serif;
+            font-size: 2.2rem;
+            color: #ff3d7f;
+            font-weight: 700;
+            text-shadow: 0 2px 10px rgba(255, 255, 255, 0.7);
+            opacity: 1;
+            top: 50px;
+            transition: opacity 0.5s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 0;
+            letter-spacing: normal;
+        }
+
+        .hidden {
+            opacity: 0;
+            position: absolute;
+        }
+
+        .decoration {
+            display: none;
+            position: absolute;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            top: -100px;
+            pointer-events: none;
+            animation: confettiFall 8s ease-in-out infinite;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+
+            70% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .bubble {
+            position: absolute;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.1));
+            border-radius: 50%;
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.3),
+                inset 0 0 8px rgba(255, 255, 255, 0.6);
+            animation: bubbleFloat 15s linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes bubbleFloat {
+            0% {
+                transform: translateY(100vh) scale(0.3);
+                opacity: 0.3;
+            }
+
+            20% {
+                opacity: 0.7;
+            }
+
+            80% {
+                opacity: 0.7;
+            }
+
+            100% {
+                transform: translateY(-100px) scale(1);
+                opacity: 0;
+            }
+        }
+
+
+
+
+        .heading {
+            font-size: 3vw;
+            flex-wrap: nowrap;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .heading h1 {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2rem;
+            font-size: clamp(16px, 4vw, 48px);
+            /* Responsive font */
+            margin: 0;
+            transition: 0.3 ease;
+
+        }
+
+        .cake {
+            margin-top: 100px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            flex-wrap: wrap;
+            opacity: 0.8;
+        }
+
+        .cake img {
+            max-width: 80vw;
+            max-width: 300px;
+            height: auto;
+        }
+
+
+        .candles {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 10px;
+            margin-bottom: -50px;
+            /* Adjust if candles float too high  */
+            /* position: relative; */
+        }
+
+        .candles1,
+        .candles2,
+        .candles3 {
+            height: 10vh;
+            width: 1vw;
+            left: auto;
+            bottom: 50px;
+            margin: 0 5px;
+        }
+
+        .candles1 {
+            border: 2px solid rgb(216, 54, 54);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            background-color: #f4e1c1;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgb(204, 249, 26);
+        }
+
+        .candles2 {
+            border: 2px solid rgb(216, 54, 54);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            background-color: #f4e1c1;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgb(204, 249, 26);
+        }
+
+        .candles3 {
+            border: 2px solid rgb(216, 54, 54);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            background-color: #f4e1c1;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgb(204, 249, 26);
+        }
+
+        .flame1 {
+            top: -50px;
+            margin: 10px;
+            padding: 1px;
+            width: 1vw;
+            height: 3vh;
+            position: relative;
+            border: 0.5px solid rgb(223, 201, 10);
+            border-radius: 50% 50% 50% 50%;
+            box-shadow: 0 0 2px rgb(39, 247, 39);
+            animation: noob 0.5s infinite alternate;
+
+        }
+
+        .flame2 {
+            top: -50px;
+            margin: 10px;
+            padding: 1px;
+            width: 1vw;
+            height: 3vh;
+            position: relative;
+            border: 0.5px solid rgb(223, 201, 10);
+            border-radius: 50% 50% 50% 50%;
+            box-shadow: 0 0 2px rgb(39, 247, 39);
+            animation: noob 0.5s infinite alternate;
+
+        }
+
+        .flame3 {
+            top: -50px;
+            margin: 10px;
+            padding: 1px;
+            width: 1vw;
+            height: 3vh;
+            position: relative;
+            border: 0.5px solid rgb(223, 201, 10);
+            border-radius: 50% 50% 50% 50%;
+            box-shadow: 0 0 2px rgb(39, 247, 39);
+            animation: noob 0.5s infinite alternate;
+
+        }
+
+        @keyframes noob {
+            from {
+                transform: scaleY(0.5);
+                background-color: rgb(239, 243, 14);
+            }
+
+            to {
+                transform: scaleY(1.8);
+                background-color: rgb(239, 243, 14);
+            }
+        }
+
+        .balloon {
+            bottom: 0px;
+            position: fixed;
+            font-size: 5rem;
+            z-index: 999;
+            pointer-events: none;
+            animation: up 5s linear forwards;
+        }
+
+        @keyframes up {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+
+            100% {
+
+                transform: translateY(-100vh) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        .middle {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+            left: 20px;
+        }
+
+        .wish {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100px;
+        }
+
+        .type {
+            width: 0ch;
+            font-size: 4vw;
+            white-space: nowrap;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #000;
+            animation: typing 2.5s steps(50, end) infinite alternate-reverse;
+        }
+
+        @keyframes typing {
+            from {
+                width: 0ch;
+            }
+
+            to {
+                width: 43ch;
+            }
+        }
+
+
+        .question {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            font-size: 2vw;
+            left: 50px;
+            margin-top: 20px;
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .question img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .question h2 {
+            font-size: 3rem;
+            color: #000;
+        }
+
+        .btn {
+            left: 0;
+            height: 150px;
+            width: 100%;
+            gap: 20px;
+            position: relative;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #btn1 {
+            padding: 0.5 1em;
+            font-size: 4vw;
+            border-radius: 5px;
+            position: static;
+            cursor: pointer;
+            background-color: rgb(154, 172, 202);
+            box-shadow: 5px 5px 2px 1px rgb(89, 7, 49);
+        }
+
+        #btn2,
+        #celebrateBtn {
+            padding: 0.5 1em;
+            font-size: 4vw;
+            border-radius: 5px;
+            cursor: pointer;
+            background-color: rgb(154, 172, 202);
+            box-shadow: 5px 5px 2px 1px rgb(89, 7, 49);
+        }
+
+        #btn3 {
+            font-size: 1.2rem;
+            cursor: pointer;
+            background-color: rgb(154, 172, 202);
+            box-shadow: 5px 5px 2px 1px rgb(89, 7, 49);
+        }
+
+        .msg {
+            margin: 10px;
+            padding: 10px;
+            font-size: 1.5rem;
+            border-radius: 5px;
+            text-align: center;
+
+
+        }
+
+        .photo-show {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .btnForPhoto {
+            margin: 5px;
+            padding: 10px;
+            font-size: 20px;
+            border-radius: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            margin: 20px auto;
+            border: 1px solid #ccc;
+        }
+
+        .slide {
+            position: relative;
+            height: 300px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+
+
+        .button {
+            size: 20px;
+            display: flex;
+            justify-content: center;
+            /* center horizontally */
+            gap: 20px;
+            /* space between Prev and Next */
+            margin-top: 20px;
+            /* space below the photos */
+        }
+
+        .item {
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .content {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            color: #fff;
+            padding: 10px 15px;
+            border-radius: 5px;
+        }
+
+        .name {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .button button {
+            padding: 10px 20px;
+            font-size: 15px;
+            border-radius: 10px;
+            background-color: #ff9a9e;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+
+        footer {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 10px;
+            padding: 15px;
+            margin-top: 100%;
+            font-size: 1rem;
+            margin-top: 21px;
+            border: 2px solid black;
+            background-color: rgb(109, 61, 61);
+            box-sizing: border-box;
+        }
+
+        .codeContainer {
+            font-size: 1.4rem;
+            padding: 10px;
+            color: black;
+        }
+
+
+        .box input {
+            padding: 20px;
+            border: 2px solid black;
+            box-shadow: 5px 5px 2px 1px rgb(89, 7, 49);
+        }
+
+        #Enter {
+            cursor: pointer;
+        }
+
+        @media only screen and (max-width: 768px) {
+            .heading {
+                font-size: 10vw;
+            }
+
+            .heading h1 {
+                font-size: 3rem;
+            }
+
+            .type {
+                font-size: 4vw;
+            }
+
+            .cake {
+                margin-top: 100px;
+            }
+
+            .cake img {
+                height: 170px;
+                margin-top: -50px;
+            }
+
+            .question h2 {
+                font-size: 30px;
+                margin-top: -45px;
+            }
+
+            .msg {
+                font-size: 20px;
+                margin-bottom: 70px;
+            }
+
+            #btn1,
+            #btn2 {
+                font-size: 5vw;
+            }
+
+            .photos img {
+                width: 95%;
+            }
+        }
+
+
+        @media screen and (max-width: 480px) {
+            .heading {
+                font-size: 8vw;
+            }
+
+            .heading h1 {
+                font-size: 2.2rem;
+            }
+
+            .type {
+                font-size: 4vw;
+            }
+
+            .cake img {
+                margin-top: -40px;
+                height: 140px;
+            }
+
+            .question img {
+                height: 200px;
+                width: 150px;
+                margin-top: 100px;
+            }
+
+            .question h2 {
+                font-size: 30px;
+                margin-top: -45px;
+            }
+
+            .msg {
+                font-size: 20px;
+                margin-bottom: 70px;
+            }
+
+            #btn1,
+            #btn2 {
+                margin-top: -20px;
+                font-size: 6vw;
+            }
+
+            .glass-containerr {
+                max-width: 75%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="codeContainer">
+        <p class="codeCheck"></p>
+        <div class="code">
+            <label for="text">Please !!! Enter the secret code</label>
+        </div class="box">
+        <input type="text" id="codeInput" placeholder="" required>
+        <button id="Enter">Enter</button>
+    </div>
+    <div id="decorations">
+        <div class="bubble"
+            style="width: 100.931px; height: 100.931px; left: 94.4667%; animation-duration: 11.4779s; animation-delay: 7.35732s;">
+        </div>
+        <div class="bubble"
+            style="width: 44.3923px; height: 44.3923px; left: 46.0602%; animation-duration: 17.4278s; animation-delay: 6.55666s;">
+        </div>
+        <div class="bubble"
+            style="width: 42.1913px; height: 42.1913px; left: 74.4582%; animation-duration: 17.3516s; animation-delay: 1.6879s;">
+        </div>
+        <div class="bubble"
+            style="width: 99.2394px; height: 99.2394px; left: 66.3183%; animation-duration: 14.9868s; animation-delay: 15.9087s;">
+        </div>
+        <div class="bubble"
+            style="width: 32.7515px; height: 32.7515px; left: 94.3315%; animation-duration: 15.2771s; animation-delay: 18.0847s;">
+        </div>
+        <div class="bubble"
+            style="width: 30.8245px; height: 30.8245px; left: 68.6046%; animation-duration: 17.3184s; animation-delay: 19.1771s;">
+        </div>
+        <div class="bubble"
+            style="width: 44.632px; height: 44.632px; left: 86.7366%; animation-duration: 17.9729s; animation-delay: 11.0116s;">
+        </div>
+        <div class="bubble"
+            style="width: 90.4151px; height: 90.4151px; left: 2.59744%; animation-duration: 10.409s; animation-delay: 6.80112s;">
+        </div>
+        <div class="bubble"
+            style="width: 42.1172px; height: 42.1172px; left: 69.042%; animation-duration: 15.3559s; animation-delay: 13.3489s;">
+        </div>
+        <div class="bubble"
+            style="width: 79.803px; height: 79.803px; left: 51.025%; animation-duration: 16.9064s; animation-delay: 4.37904s;">
+        </div>
+        <div class="bubble"
+            style="width: 109.742px; height: 109.742px; left: 36.9093%; animation-duration: 19.1099s; animation-delay: 10.0307s;">
+        </div>
+        <div class="bubble"
+            style="width: 108.585px; height: 108.585px; left: 67.8702%; animation-duration: 17.9953s; animation-delay: 16.8046s;">
+        </div>
+        <div class="bubble"
+            style="width: 68.2556px; height: 68.2556px; left: 26.1015%; animation-duration: 18.4342s; animation-delay: 4.90422s;">
+        </div>
+        <div class="bubble"
+            style="width: 75.8169px; height: 75.8169px; left: 72.432%; animation-duration: 18.3764s; animation-delay: 14.96s;">
+        </div>
+        <div class="bubble"
+            style="width: 50.3875px; height: 50.3875px; left: 23.2601%; animation-duration: 17.3275s; animation-delay: 4.09273s;">
+        </div>
+        <div class="bubble"
+            style="width: 87.7565px; height: 87.7565px; left: 52.628%; animation-duration: 12.1666s; animation-delay: 4.16378s;">
+        </div>
+        <div class="bubble"
+            style="width: 67.0854px; height: 67.0854px; left: 62.2004%; animation-duration: 16.1194s; animation-delay: 11.8746s;">
+        </div>
+        <div class="bubble"
+            style="width: 85.0714px; height: 85.0714px; left: 11.834%; animation-duration: 13.4009s; animation-delay: 12.759s;">
+        </div>
+        <div class="bubble"
+            style="width: 105.861px; height: 105.861px; left: 44.7823%; animation-duration: 11.4842s; animation-delay: 3.2842s;">
+        </div>
+        <div class="bubble"
+            style="width: 81.2579px; height: 81.2579px; left: 35.3185%; animation-duration: 12.9916s; animation-delay: 8.20353s;">
+        </div>
+        <div class="bubble"
+            style="width: 107.015px; height: 107.015px; left: 73.9893%; animation-duration: 13.4192s; animation-delay: 9.28372s;">
+        </div>
+        <div class="bubble"
+            style="width: 79.8622px; height: 79.8622px; left: 72.2091%; animation-duration: 12.5041s; animation-delay: 19.8521s;">
+        </div>
+        <div class="bubble"
+            style="width: 80.2591px; height: 80.2591px; left: 21.9998%; animation-duration: 10.5463s; animation-delay: 15.0095s;">
+        </div>
+        <div class="bubble"
+            style="width: 97.477px; height: 97.477px; left: 59.4738%; animation-duration: 13.3138s; animation-delay: 6.534s;">
+        </div>
+        <div class="bubble"
+            style="width: 36.7359px; height: 36.7359px; left: 47.0688%; animation-duration: 13.8566s; animation-delay: 12.8508s;">
+        </div>
+        <div class="confetti"
+            style="width: 13.763px; height: 13.763px; left: 79.7799%; background-color: rgb(100, 243, 140); animation-duration: 9.62153s; animation-delay: 4.80636s;">
+        </div>
+        <div class="confetti"
+            style="width: 7.45914px; height: 7.45914px; left: 48.2725%; background-color: rgb(250, 208, 196); animation-duration: 5.27375s; animation-delay: 0.53688s;">
+        </div>
+        <div class="confetti"
+            style="width: 0px; height: 0px; left: 38.5141%; background-color: transparent; animation-duration: 6.67419s; animation-delay: 4.32821s; border-left: 5.97876px solid transparent; border-right: 5.97876px solid transparent; border-bottom: 11.9575px solid rgb(250, 208, 196);">
+        </div>
+        <div class="confetti"
+            style="width: 0px; height: 0px; left: 87.8234%; background-color: transparent; animation-duration: 7.59874s; animation-delay: 7.81588s; border-left: 7.78962px solid transparent; border-right: 7.78962px solid transparent; border-bottom: 15.5792px solid rgb(251, 194, 235);">
+        </div>
+        <div class="confetti"
+            style="width: 0px; height: 0px; left: 19.1375%; background-color: transparent; animation-duration: 7.51482s; animation-delay: 3.58369s; border-left: 6.91509px solid transparent; border-right: 6.91509px solid transparent; border-bottom: 13.8302px solid rgb(251, 194, 235);">
+        </div>
+        <div class="confetti"
+            style="width: 14.4423px; height: 14.4423px; left: 8.14338%; background-color: rgb(251, 194, 235); animation-duration: 9.16642s; animation-delay: 4.63901s; border-radius: 50%;">
+        </div>
+        <div class="confetti"
+            style="width: 14.5379px; height: 14.5379px; left: 53.0607%; background-color: rgb(255, 154, 158); animation-duration: 5.35287s; animation-delay: 5.57886s;">
+        </div>
+        <div class="confetti"
+            style="width: 19.0062px; height: 19.0062px; left: 97.553%; background-color: rgb(255, 223, 107); animation-duration: 5.71642s; animation-delay: 6.58932s;">
+        </div>
+        <div class="confetti"
+            style="width: 0px; height: 0px; left: 7.92453%; background-color: transparent; animation-duration: 7.08992s; animation-delay: 1.79544s; border-left: 6.94659px solid transparent; border-right: 6.94659px solid transparent; border-bottom: 13.8932px solid rgb(255, 154, 158);">
+        </div>
+        <div class="confetti"
+            style="width: 14.9242px; height: 14.9242px; left: 90.8704%; background-color: rgb(250, 208, 196); animation-duration: 9.01307s; animation-delay: 6.32645s; border-radius: 50%;">
+        </div>
+        <div class="confetti"
+            style="width: 0px; height: 0px; left: 69.6241%; background-color: transparent; animation-duration: 9.56142s; animation-delay: 2.06573s; border-left: 2.65715px solid transparent; border-right: 2.65715px solid transparent; border-bottom: 5.3143px solid rgb(251, 194, 235);">
+        </div>
+        <div class="confetti"
+            style="width: 18.0784px; height: 18.0784px; left: 44.6524%; background-color: rgb(194, 233, 251); animation-duration: 5.79193s; animation-delay: 5.10709s;">
+        </div>
+        <div class="confetti"
+            style="width: 0px; height: 0px; left: 96.7782%; background-color: transparent; animation-duration: 9.92794s; animation-delay: 2.00821s; border-left: 9.1645px solid transparent; border-right: 9.1645px solid transparent; border-bottom: 18.329px solid rgb(255, 61, 127);">
+        </div>
+        <div class="confetti"
+            style="width: 0px; height: 0px; left: 39.803%; background-color: transparent; animation-duration: 9.46551s; animation-delay: 3.09525s; border-left: 9.09598px solid transparent; border-right: 9.09598px solid transparent; border-bottom: 18.192px solid rgb(100, 243, 140);">
+        </div>
+        <div class="confetti"
+            style="width: 13.9386px; height: 13.9386px; left: 2.31506%; background-color: rgb(255, 154, 158); animation-duration: 7.56757s; animation-delay: 5.65238s;">
+        </div>
+        <div class="confetti"
+            style="width: 15.9561px; height: 15.9561px; left: 70.7529%; background-color: rgb(100, 243, 140); animation-duration: 5.06803s; animation-delay: 4.99455s;">
+        </div>
+        <div class="confetti"
+            style="width: 0px; height: 0px; left: 51.6519%; background-color: transparent; animation-duration: 9.61284s; animation-delay: 1.67965s; border-left: 4.56956px solid transparent; border-right: 4.56956px solid transparent; border-bottom: 9.13913px solid rgb(251, 194, 235);">
+        </div>
+        <div class="confetti"
+            style="width: 0px; height: 0px; left: 88.3227%; background-color: transparent; animation-duration: 8.86804s; animation-delay: 0.710209s; border-left: 8.92585px solid transparent; border-right: 8.92585px solid transparent; border-bottom: 17.8517px solid rgb(255, 154, 158);">
+        </div>
+        <div class="confetti"
+            style="width: 15.9507px; height: 15.9507px; left: 13.8637%; background-color: rgb(255, 61, 127); animation-duration: 6.01275s; animation-delay: 2.5752s;">
+        </div>
+        <div class="confetti"
+            style="width: 16.6832px; height: 16.6832px; left: 50.4275%; background-color: rgb(255, 154, 158); animation-duration: 9.91068s; animation-delay: 0.807876s; border-radius: 50%;">
+        </div>
+        <div class="confetti"
+            style="width: 9.57623px; height: 9.57623px; left: 4.74162%; background-color: rgb(251, 194, 235); animation-duration: 8.39288s; animation-delay: 0.793228s;">
+        </div>
+        <div class="confetti"
+            style="width: 13.8966px; height: 13.8966px; left: 61.0881%; background-color: rgb(100, 243, 140); animation-duration: 5.7172s; animation-delay: 5.96717s; border-radius: 50%;">
+        </div>
+        <div class="confetti"
+            style="width: 11.9036px; height: 11.9036px; left: 35.0066%; background-color: rgb(251, 194, 235); animation-duration: 6.10661s; animation-delay: 7.61345s;">
+        </div>
+        <div class="confetti"
+            style="width: 15.8802px; height: 15.8802px; left: 16.0574%; background-color: rgb(100, 243, 140); animation-duration: 9.80928s; animation-delay: 2.50489s; border-radius: 50%;">
+        </div>
+        <div class="confetti"
+            style="width: 0px; height: 0px; left: 15.3346%; background-color: transparent; animation-duration: 9.33652s; animation-delay: 5.49381s; border-left: 4.6421px solid transparent; border-right: 4.6421px solid transparent; border-bottom: 9.28421px solid rgb(255, 61, 127);">
+        </div>
+        <div class="confetti"
+            style="width: 0px; height: 0px; left: 61.2329%; background-color: transparent; animation-duration: 6.50815s; animation-delay: 3.84649s; border-left: 2.71361px solid transparent; border-right: 2.71361px solid transparent; border-bottom: 5.42723px solid rgb(255, 61, 127);">
+        </div>
+        <div class="confetti"
+            style="width: 14.0484px; height: 14.0484px; left: 56.9099%; background-color: rgb(166, 193, 238); animation-duration: 9.0548s; animation-delay: 3.34602s;">
+        </div>
+        <div class="confetti"
+            style="width: 0px; height: 0px; left: 83.5088%; background-color: transparent; animation-duration: 7.14427s; animation-delay: 6.88923s; border-left: 2.65891px solid transparent; border-right: 2.65891px solid transparent; border-bottom: 5.31783px solid rgb(255, 154, 158);">
+        </div>
+        <div class="confetti"
+            style="width: 16.0514px; height: 16.0514px; left: 94.946%; background-color: rgb(255, 61, 127); animation-duration: 5.43831s; animation-delay: 5.31509s;">
+        </div>
+        <div class="confetti"
+            style="width: 0px; height: 0px; left: 59.255%; background-color: transparent; animation-duration: 5.19773s; animation-delay: 5.17336s; border-left: 5.71047px solid transparent; border-right: 5.71047px solid transparent; border-bottom: 11.4209px solid rgb(251, 194, 235);">
+        </div>
+        <div class="confetti"
+            style="width: 17.8255px; height: 17.8255px; left: 81.6229%; background-color: rgb(250, 208, 196); animation-duration: 6.71771s; animation-delay: 0.477968s; border-radius: 50%;">
+        </div>
+        <div class="confetti"
+            style="width: 7.12198px; height: 7.12198px; left: 50.9268%; background-color: rgb(255, 154, 158); animation-duration: 6.74694s; animation-delay: 2.56412s; border-radius: 50%;">
+        </div>
+        <div class="confetti"
+            style="width: 16.6679px; height: 16.6679px; left: 62.2704%; background-color: rgb(194, 233, 251); animation-duration: 9.47969s; animation-delay: 6.29867s; border-radius: 50%;">
+        </div>
+        <div class="confetti"
+            style="width: 19.1201px; height: 19.1201px; left: 1.47959%; background-color: rgb(166, 193, 238); animation-duration: 9.88356s; animation-delay: 1.47987s; border-radius: 50%;">
+        </div>
+        <div class="confetti"
+            style="width: 12.859px; height: 12.859px; left: 21.9806%; background-color: rgb(251, 194, 235); animation-duration: 5.59385s; animation-delay: 0.113552s;">
+        </div>
+        <div class="confetti"
+            style="width: 0px; height: 0px; left: 40.2137%; background-color: transparent; animation-duration: 8.76952s; animation-delay: 6.54793s; border-left: 3.91365px solid transparent; border-right: 3.91365px solid transparent; border-bottom: 7.8273px solid rgb(255, 223, 107);">
+        </div>
+        <div class="confetti"
+            style="width: 5.4834px; height: 5.4834px; left: 19.4998%; background-color: rgb(255, 223, 107); animation-duration: 9.57036s; animation-delay: 5.24649s; border-radius: 50%;">
+        </div>
+        <div class="confetti"
+            style="width: 11.3657px; height: 11.3657px; left: 0.509909%; background-color: rgb(250, 208, 196); animation-duration: 8.93253s; animation-delay: 3.59033s; border-radius: 50%;">
+        </div>
+        <div class="confetti"
+            style="width: 0px; height: 0px; left: 44.7332%; background-color: transparent; animation-duration: 6.796s; animation-delay: 5.37056s; border-left: 7.35569px solid transparent; border-right: 7.35569px solid transparent; border-bottom: 14.7114px solid rgb(250, 208, 196);">
+        </div>
+        <div class="confetti"
+            style="width: 0px; height: 0px; left: 20.3935%; background-color: transparent; animation-duration: 9.23326s; animation-delay: 2.4008s; border-left: 5.10854px solid transparent; border-right: 5.10854px solid transparent; border-bottom: 10.2171px solid rgb(100, 243, 140);">
+        </div>
+        <div class="confetti"
+            style="width: 10.9153px; height: 10.9153px; left: 50.192%; background-color: rgb(255, 223, 107); animation-duration: 9.38237s; animation-delay: 2.0364s; border-radius: 50%;">
+        </div>
+        <div class="confetti"
+            style="width: 0px; height: 0px; left: 91.3509%; background-color: transparent; animation-duration: 8.49512s; animation-delay: 5.23622s; border-left: 7.11982px solid transparent; border-right: 7.11982px solid transparent; border-bottom: 14.2396px solid rgb(194, 233, 251);">
+        </div>
+        <div class="confetti"
+            style="width: 9.10354px; height: 9.10354px; left: 61.3399%; background-color: rgb(166, 193, 238); animation-duration: 5.5416s; animation-delay: 5.94436s;">
+        </div>
+        <div class="confetti"
+            style="width: 0px; height: 0px; left: 13.1306%; background-color: transparent; animation-duration: 7.11362s; animation-delay: 0.544042s; border-left: 8.73122px solid transparent; border-right: 8.73122px solid transparent; border-bottom: 17.4624px solid rgb(251, 194, 235);">
+        </div>
+        <div class="confetti"
+            style="width: 10.9946px; height: 10.9946px; left: 28.29%; background-color: rgb(166, 193, 238); animation-duration: 9.88637s; animation-delay: 3.87372s; border-radius: 50%;">
+        </div>
+        <div class="confetti"
+            style="width: 16.5502px; height: 16.5502px; left: 42.7247%; background-color: rgb(255, 223, 107); animation-duration: 6.80084s; animation-delay: 1.69699s;">
+        </div>
+        <div class="confetti"
+            style="width: 10.6257px; height: 10.6257px; left: 99.3442%; background-color: rgb(166, 193, 238); animation-duration: 8.31546s; animation-delay: 7.28138s;">
+        </div>
+        <div class="confetti"
+            style="width: 8.03598px; height: 8.03598px; left: 67.9034%; background-color: rgb(255, 154, 158); animation-duration: 6.39017s; animation-delay: 6.05312s; border-radius: 50%;">
+        </div>
+        <div class="confetti"
+            style="width: 0px; height: 0px; left: 0.33168%; background-color: transparent; animation-duration: 6.49318s; animation-delay: 3.52166s; border-left: 7.4795px solid transparent; border-right: 7.4795px solid transparent; border-bottom: 14.959px solid rgb(100, 243, 140);">
+        </div>
+        <div class="confetti"
+            style="width: 7.25218px; height: 7.25218px; left: 47.6681%; background-color: rgb(100, 243, 140); animation-duration: 7.75942s; animation-delay: 0.662855s;">
+        </div>
+    </div>
+
+    <div class="glass-container" id="messageContainer">
+        <p class="message" id="initialMessage">✨ I have something special for you ✨ </p>
+        <p class="message " id="secondMessage" hidden>✨ It's the most special day for You ✨</p>
+    </div>
+    <button id="celebrateBtn">🎉 Celebrate 🎉</button>
+    <header>
+        <div class="heading">
+            <h1>H</h1>
+            <h1>A</h1>
+            <h1>P</h1>
+            <h1>P</h1>
+            <h1>Y</h1>
+            <h1>&nbsp;</h1>
+            <h1>B</h1>
+            <h1>I</h1>
+            <h1>R</h1>
+            <h1>T</h1>
+            <h1>H</h1>
+            <h1>D</h1>
+            <h1>A</h1>
+            <h1>Y</h1>
+        </div>
+        <div class="middle" hidden>
+            <div class="cake" hidden>
+                <div class="candles" hidden>
+                    <div class="candles1" hidden>
+                        <div class="flame1"></div>
+                    </div>
+                    <div class="candles2">
+                        <div class="flame2"></div>
+                    </div>
+                    <div class="candles3">
+                        <div class="flame3"></div>
+                    </div>
+                </div>
+                <img src="Chocolate-Cake-Birthday-PNG-Free-Image.png" alt="">
+            </div>
+        </div>
+        <div class="wish" hidden>
+            <p class="type" id="wishingMessage">Many many happy returns of the day to you motki</p>
+        </div>
+    </header>
+
+    <main>
+        <div class="question">
+            <img src="cute-adorable.gif" hidden alt="">
+            <p class="msg"></p>
+            <h2>Do you love me??</h2>
+            <div class="btn">
+                <button id="btn1" hidden>Yes</button>
+                <button id="btn2" hidden>No</button>
+            </div>
+        </div>
+        <div class="photo-show">
+            <button id="btn3" hidden>time for some photos</button>
+        </div>
+        <div class="container">
+            <div class="slide">
+                <div class="item"
+                    style="background-image:url('Messenger_creation_F3409BF5-5470-4AD8-A33E-DFF7FB93BE66.jpeg');">
+                    <div class="content">
+                        <div class="name">Runchi</div>
+                    </div>
+                </div>
+                <div class="item" style="background-image:url('IMG-20251010-WA0013.jpg');">
+                    <div class="content">
+                        <div class="name">Motki</div>
+                    </div>
+                </div>
+                <div class="item" style="background-image:url('IMG-20251012-WA0029.jpg');">
+                    <div class="content">
+                        <div class="name">Jhagadahiya</div>
+                    </div>
+                </div>
+                <div class="item" style="background-image:url('IMG-20250905-WA0002.jpg');">
+                    <div class="content">
+                        <div class="name">Fulandevi</div>
+                    </div>
+                </div>
+                <div class="item" style="background-image:url('IMG-20251010-WA0014.jpg');">
+                    <div class="content">
+                        <div class="name">Madam jii</div>
+                    </div>
+                </div>
+                <div class="item"
+                    style="background-image:url('Messenger_creation_6738ACB9-BEC8-44C3-AE21-E69228F02D35.jpeg');">
+                    <div class="content">
+                        <div class="name">Baurahiya</div>
+                    </div>
+                </div>
+                <div class="item"
+                    style="background-image:url('Messenger_creation_0380A54F-296C-42C7-82F5-4D2DC583A3CF.jpeg');">
+                    <div class="content">
+                        <div class="name">Fulmatiya</div>
+                    </div>
+                </div>
+                <div class="item"
+                    style="background-image:url('Messenger_creation_9A86DDE6-DF42-4A63-8747-D00D68B76276.jpeg');">
+                    <div class="content">
+                        <div class="name">Fulgovi</div>
+                    </div>
+                </div>
+            </div>
+            <div class="button">
+                <button class="prev"><i class="fa-solid fa-arrow-left"></i>Previous</button>
+
+                <button class="next"><i class="fa-solid fa-arrow-right"></i>Next</button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <h3>Developed By Your Runchey</h3>
+    </footer>
+
+    <audio autoplay loop>
+        <source src="https://www2.cs.uic.edu/~i101/SoundFiles/StarWars60.wav" type="audio/wav">
+        Your browser does not support the audio tag.
+    </audio>
+    <script>
+        // ✅ All element selections
+        let firstmsg = document.getElementById("initialMessage");
+        let secondmsg = document.getElementById("secondMessage");
+        let celebrateBtn = document.getElementById("celebrateBtn");
+        let questionImg = document.querySelector(".question img");
+        let letters = document.querySelectorAll(".heading h1");
+        let btn1 = document.getElementById("btn1");
+        let btn2 = document.getElementById("btn2");
+        let btn3 = document.getElementById("btn3");
+        let photo = document.querySelector(".container"); // ✅ FIXED (.container without getElementsByClassName)
+        let slides = document.querySelectorAll(".slide .item"); // ✅ Declare early
+        let prev = document.querySelector(".prev");
+        let next = document.querySelector(".next");
+
+        // ✅ Hide everything initially
+        document.addEventListener("DOMContentLoaded", () => {
+            letters.forEach(letter => letter.style.display = "none");
+            slides.forEach(item => item.style.display = "none");
+
+
+
+            let cont = document.getElementById("messageContainer")
+            cont.style.display = "none"
+
+
+            photo.hidden = true;
+            prev.hidden = true;
+            next.hidden = true;
+
+            firstmsg.style.display = "none";
+            secondmsg.style.display = "none";
+            celebrateBtn.style.display = "none";
+            btn1.hidden = true;
+            btn2.hidden = true;
+            btn3.hidden = true;
+
+
+            document.querySelector(".middle img").classList.add("hidden");
+            document.querySelector(".candles").classList.add("hidden");
+            document.querySelector(".wish").classList.add("hidden");
+            document.querySelector(".question").classList.add("hidden");
+
+            document.querySelector(".flame1").classList.add("hidden");
+            document.querySelector(".flame2").classList.add("hidden");
+            document.querySelector(".flame3").classList.add("hidden");
+
+
+            document.querySelector('footer').style.display = 'none';
+
+
+            const decorations = document.getElementById("decorations")
+            decorations.style.display = "none";
+        });
+
+
+        const enterBtn = document.getElementById("Enter");
+        const codeInput = document.getElementById("codeInput");
+        const codeCheck = document.querySelector(".codeCheck");
+        const codeContainer = document.querySelector(".codeContainer");
+
+        enterBtn.addEventListener("click", () => {
+            const enteredCode = codeInput.value.trim();
+
+            if (enteredCode === "0701") {
+                // Hide the code input area
+                codeContainer.style.display = "none";
+
+                // ✅ Show bubbles and particles
+                const decorations = document.getElementById("decorations")
+                decorations.style.display = "block";
+
+                // show the rest of the birthday stuff
+                let cont = document.getElementById("messageContainer");
+                cont.style.display = "block";
+                firstmsg.style.display = "block";
+
+            } else {
+                codeCheck.textContent = "❌ Wrong! Try again";
+            }
+        });
+
+
+        // ✅ First message click
+        firstmsg.addEventListener("click", () => {
+            firstmsg.style.display = "none";
+            celebrateBtn.style.display = "block";
+            secondmsg.style.display = "block";
+        });
+
+        // ✅ Celebrate button click
+        celebrateBtn.addEventListener("click", () => {
+            firstmsg.style.display = "none";
+            celebrateBtn.style.display = "none";
+            secondmsg.style.display = "none";
+            letters.forEach(letter => (letter.style.display = "block"));
+            btn1.hidden = false;
+            btn2.hidden = false;
+            btn3.hidden = true;
+
+            slides.forEach(item => (item.style.display = "none"));
+            prev.hidden = true;
+            next.hidden = true;
+
+            let cont = document.getElementById("messageContainer")
+            cont.style.display = "none"
+
+            document.querySelector(".middle img").classList.remove("hidden");
+            document.querySelector(".candles").classList.remove("hidden");
+            document.querySelector(".wish").classList.remove("hidden");
+            document.querySelector(".question").classList.remove("hidden");
+
+
+            document.querySelector(".flame1").classList.remove("hidden");
+            document.querySelector(".flame2").classList.remove("hidden");
+            document.querySelector(".flame3").classList.remove("hidden");
+
+
+            // Balloons 🎈
+            setInterval(() => {
+                let b = document.createElement("div");
+                b.className = "balloon";
+                b.style.left = Math.random() * 90 + "vw";
+                b.innerHTML = "🎈";
+                document.body.appendChild(b);
+                setTimeout(() => b.remove(), 6000);
+            }, 800);
+        });
+
+        // ✅ Random color animation
+        function getRandomColor() {
+            return `rgb(${Math.floor(Math.random() * 256)},${Math.floor(
+                Math.random() * 256
+            )},${Math.floor(Math.random() * 256)})`;
+        }
+        setInterval(() => {
+            letters.forEach(e => (e.style.color = getRandomColor()));
+        }, 1000);
+
+        // ✅ Button 1 (Yes) click
+        let btnClickcount = 0;
+        btn1.addEventListener("click", () => {
+            btn3 = document.getElementById("btn3");
+            btn3.hidden = false;
+
+            btn1.style.position = "static";
+            const gifElement1 = document.createElement("img");
+            gifElement1.src = "kiss-bubu-dudu.gif";
+            gifElement1.width = 250;
+            gifElement1.height = 250;
+            btn1.innerText = "Yay I knew it !! I Love You Too😘❤️";
+
+            let hack = document.querySelector(".question h2");
+            hack.style.display = "none";
+            let para = document.querySelector(".question .msg");
+            para.style.display = "none";
+            let secondGif = document.querySelector(".question img");
+            secondGif.replaceWith(document.body.appendChild(gifElement1));
+
+
+            questionImg.hidden = false;
+            btn1.hidden = false;
+            btn2.hidden = true;
+
+
+        });
+
+        // ✅ Button 2 (No) click
+        btn2.addEventListener("click", () => {
+            btnClickcount++;
+            const photobtn = document.getElementById("btn3");
+            photobtn.hidden = true;
+
+            const para = document.querySelector(".question .msg");
+            const secondGif = document.querySelector(".question img");
+
+            if (btnClickcount === 1) {
+                const gifElement2 = document.createElement("img");
+                gifElement2.src = "milk-and-mocha-bears-love.gif";
+                gifElement2.width = 250;
+                gifElement2.height = 250;
+                secondGif.parentNode.replaceChild(gifElement2, secondGif);
+                para.style.boxShadow = "5px 5px 2px 1px rgb(89, 7, 49)";
+                para.style.backgroundColor = "rgb(76, 115, 178)";
+                para.innerText = "!!!! Please...don't do this to me 😢";
+            } else if (btnClickcount === 2) {
+                const gifElement3 = document.createElement("img");
+                gifElement3.src = "cry.gif";
+                gifElement3.width = 250;
+                gifElement3.height = 250;
+                secondGif.parentNode.replaceChild(gifElement3, secondGif);
+                para.style.boxShadow = "5px 5px 2px 1px rgb(89, 7, 49)";
+                para.style.backgroundColor = "rgb(76, 115, 178)";
+                para.innerText = "!! Still No...!!! 🥺😭";
+
+                btn1.style.position = "relative";
+                btn1.style.left = "-50px";
+
+                btn2.style.position = "absolute";
+                btn2.addEventListener("mouseover", () => {
+                    const x = Math.random() * 300 + "px";
+                    const y = Math.random() * 170 + "px";
+                    btn2.style.left = x;
+                    btn2.style.top = y;
+                });
+                btn2.addEventListener("touchstart", () => {
+                    const x = Math.random() * 300 + "px";
+                    const y = Math.random() * 170 + "px";
+                    btn2.style.left = x;
+                    btn2.style.top = y;
+                });
+            }
+        });
+
+        // ✅ Show photo gallery (btn3)
+        btn3.addEventListener("click", () => {
+            photo.hidden = false; // ✅ Show the container
+            slides.forEach(item => (item.style.display = "none")); // Hide all first
+            showSlide(slideIndex); // Show first slide
+            prev.hidden = false;
+            next.hidden = false;
+
+            document.querySelector('footer').style.display = 'block';
+
+        });
+
+        // ✅ Slide control
+        let slideIndex = 0;
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.style.display = i === index ? "block" : "none";
+            });
+        }
+        showSlide(slideIndex);
+
+        prev.addEventListener("click", () => {
+            slideIndex = (slideIndex - 1 + slides.length) % slides.length;
+            showSlide(slideIndex);
+        });
+
+        next.addEventListener("click", () => {
+            slideIndex = (slideIndex + 1) % slides.length;
+            showSlide(slideIndex);
+        });
+
+
+    </script>
+</body>
+
+</html>
